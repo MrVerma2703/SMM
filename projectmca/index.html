@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <title>Smart Money Manager - Presentation</title>
+  <link href='https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap' rel='stylesheet'>
+  <style>
+    :root {
+      --bg-light: linear-gradient(135deg, #f5f7fc 0%, #fafbff 100%);
+      --bg-dark: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+      --fg: #1a1a2e;
+      --fg-light: #e5e7eb;
+      --muted: #6b7280;
+      --muted-light: #a0a9b8;
+      --card: #ffffff;
+      --card-dark: #1f2847;
+      --accent: #3b82f6;
+      --accent-alt: #8b5cf6;
+      --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    [data-theme='dark'] {
+      --fg: #e5e7eb;
+      --muted: #9aa4b2;
+      --card: #14172a;
+      --accent: #60a5fa;
+      --accent-alt: #a78bfa;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; }
+    body {
+      background: var(--bg-light);
+      color: var(--fg);
+      font-family: 'Inter', 'Sora', ui-sans-serif, system-ui;
+      font-weight: 400;
+      overflow: hidden;
+    }
+    [data-theme='dark'] body { background: var(--bg-dark); color: var(--fg-light); }
+
+    .deck {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    .slide {
+      display: none;
+      max-width: 980px;
+      width: 100%;
+      background: var(--card);
+      border-radius: 24px;
+      padding: 60px;
+      box-shadow: var(--shadow-lg);
+      animation: slideIn 0.6s ease-out;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    [data-theme='dark'] .slide { background: var(--card-dark); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .slide.active { display: block; }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin: 0 0 16px 0;
+      background: linear-gradient(135deg, var(--accent), var(--accent-alt));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    h2 { font-size: 1.5rem; font-weight: 600; margin: 0 0 20px 0; color: var(--accent); opacity: 0.95; }
+    p { color: var(--muted); line-height: 1.8; margin: 16px 0; font-size: 1.05rem; }
+    [data-theme='dark'] p { color: var(--muted-light); }
+
+    .controls { position: fixed; bottom: 32px; left: 0; right: 0; display: flex; justify-content: center; gap: 24px; align-items: center; z-index: 100; }
+    button {
+      padding: 14px 28px; border-radius: 12px; border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-alt));
+      color: white; cursor: pointer; font-weight: 600; font-size: 0.95rem;
+      transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+    button:hover:not(:disabled) { transform: translateY(-2px); }
+    button:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .dots { display: flex; gap: 10px; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; background: rgba(59,130,246,0.2); cursor: pointer; border: 2px solid transparent; }
+    .dot.active { background: linear-gradient(135deg, var(--accent), var(--accent-alt)); transform: scale(1.25); }
+
+    .toolbar { position: fixed; top: 24px; right: 24px; display: flex; gap: 12px; z-index: 1000; }
+    .toolbar button { padding: 12px 20px; font-size: 0.9rem; background: rgba(59,130,246,0.1); color: var(--accent); border: 2px solid var(--accent); }
+    .toolbar button:hover:not(:disabled) { background: var(--accent); color: white; }
+
+    .diagram { width: 100%; height: 320px; margin: 32px 0; display: flex; align-items: center; justify-content: center; }
+    .diagram svg { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+  <div class='toolbar'>
+    <button id='themeBtn'>🌙 Toggle Theme</button>
+  </div>
+
+  <div class='deck' id='deck'>
+
+    <!-- Slide 1 -->
+    <section class='slide active'>
+      <h1>💰 Smart Money Manager</h1>
+      <h2>AI-Powered Personal Finance Assistant</h2>
+      <p>Designed to help individuals manage spending, plan EMIs, and make smarter purchase decisions using AI.</p>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class='slide'>
+      <h1>📊 Problem Statement</h1>
+      <p>Managing personal finances is complex. Many people make impulsive purchases and struggle with EMI planning. Existing apps only track expenses without giving actionable guidance.</p>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class='slide'>
+      <h1>🎯 Project Objectives</h1>
+      <p>- Analyze financial behavior and spending patterns</p>
+      <p>- Provide smart purchase recommendations</p>
+      <p>- Optimize EMI and reduce interest</p>
+      <p>- Help users achieve financial goals</p>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class='slide'>
+      <h1>🛠 Proposed Solution</h1>
+      <p>An AI-driven platform with modules like Tax Optimizer, Credit Score Monitor, EMI Advisor, and Wishlist Planner, unified on a single dashboard.</p>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class='slide'>
+      <h1>🏗 System Architecture</h1>
+      <div class='diagram'>
+        <svg viewBox='0 0 600 200'>
+          <rect x='50' y='50' width='120' height='50' fill='#e0e7ff' rx='8'/>
+          <text x='110' y='80' font-size='12' fill='#3b82f6' text-anchor='middle'>Data Input</text>
+          <rect x='240' y='50' width='120' height='50' fill='#ddd6fe' rx='8'/>
+          <text x='300' y='80' font-size='12' fill='#8b5cf6' text-anchor='middle'>ML Model</text>
+          <rect x='430' y='50' width='120' height='50' fill='#cffafe' rx='8'/>
+          <text x='490' y='80' font-size='12' fill='#06b6d4' text-anchor='middle'>Recommendations</text>
+          <line x1='170' y1='75' x2='240' y2='75' stroke='#3b82f6' stroke-width='2'/>
+          <line x1='360' y1='75' x2='430' y2='75' stroke='#06b6d4' stroke-width='2'/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class='slide'>
+      <h1>✨ Key Features</h1>
+      <p>- Financial behavior analysis</p>
+      <p>- Smart purchase advisor</p>
+      <p>- Wishlist planner</p>
+      <p>- EMI optimization & interest reduction simulation</p>
+      <p>- Personalized AI recommendations</p>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class='slide'>
+      <h1>⚙️ Working Methodology</h1>
+      <p>1. Collect financial data (income, expenses, loans)</p>
+      <p>2. Preprocess & clean data</p>
+      <p>3. Train ML models for prediction & risk assessment</p>
+      <p>4. Generate actionable recommendations</p>
+      <p>5. Display results on interactive dashboard</p>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class='slide'>
+      <h1>📊 Sample Output</h1>
+      <p>- Monthly expense chart</p>
+      <p>- Risk assessment</p>
+      <p>- Purchase suggestions</p>
+      <p>- EMI optimization chart</p>
+    </section>
+
+    <!-- Slide 9 -->
+    <section class='slide'>
+      <h1>🛠 Technologies Used</h1>
+      <p>- Python, Pandas, NumPy</p>
+      <p>- Scikit-learn for ML models</p>
+      <p>- Streamlit for dashboard</p>
+      <p>- Matplotlib / Seaborn for visualization</p>
+    </section>
+
+    <!-- Slide 10 -->
+    <section class='slide'>
+      <h1>✅ Advantages</h1>
+      <p>- Supports better financial decisions</p>
+      <p>- Prevents impulsive purchases</p>
+      <p>- Optimizes EMI & reduces interest</p>
+      <p>- Personalized, actionable insights</p>
+    </section>
+
+    <!-- Slide 11 -->
+    <section class='slide'>
+      <h1>🌟 Future Scope</h1>
+      <p>- Mobile application integration</p>
+      <p>- Bank API integration for real-time tracking</p>
+      <p>- Voice-based AI assistant</p>
+      <p>- Personalized investment suggestions</p>
+    </section>
+
+    <!-- Slide 12 -->
+    <section class='slide'>
+      <h1>🎓 Conclusion & Thank You</h1>
+      <p>This project combines AI and ML to provide intelligent financial guidance. It helps users make smarter financial decisions and optimize expenses.</p>
+      <p>Thank you for your time. I am happy to answer any questions.</p>
+    </section>
+
+  </div>
+
+  <!-- Navigation -->
+  <div class='controls'>
+    <button id='prevBtn'>← Previous</button>
+    <div class='dots' id='dots'></div>
+    <button id='nextBtn'>Next →</button>
+  </div>
+
+  <script>
+    (function(){
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      let index = 0;
+
+      const show = (i) => {
+        slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
+        document.getElementById('prevBtn').disabled = i <= 0;
+        document.getElementById('nextBtn').disabled = i >= slides.length - 1;
+        updateDots(i);
+      };
+
+      function updateDots(i) {
+        const dots = document.getElementById('dots');
+        dots.innerHTML = '';
+        slides.forEach((_, idx) => {
+          const d = document.createElement('span');
+          d.className = 'dot' + (idx === i ? ' active' : '');
+          d.addEventListener('click', () => { index = idx; show(index); });
+          dots.appendChild(d);
+        });
+      }
+
+      document.getElementById('prevBtn').addEventListener('click', () => { if (index > 0) { index--; show(index); } });
+      document.getElementById('nextBtn').addEventListener('click', () => { if (index < slides.length - 1) { index++; show(index); } });
+
+      document.getElementById('themeBtn').addEventListener('click', () => {
+        const d = document.documentElement;
+        const next = d.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        d.setAttribute('data-theme', next);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft' && index > 0) index--; 
+        else if (e.key === 'ArrowRight' && index < slides.length - 1) index++; 
+        show(index);
+      });
+
+      show(index);
+    })();
+  </script>
+</body>
+</html>
